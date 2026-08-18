@@ -1,0 +1,103 @@
+.invoice-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 8px 0 1px;
+  color: #17324d;
+}
+.invoice-summary span { font-weight: 800; }
+.invoice-meta { font-size: 12px; color: #6d7884; margin-bottom: 8px; }
+.invoice-data {
+  position: relative;
+  margin-top: 26px;
+  margin-bottom: 26px;
+  padding: 15px;
+  background: #edf6fc;
+  border-radius: 10px;
+}
+.invoice-data h2 { margin-top: 0; }
+.invoice-data .amount {
+  font-size: 28px;
+  font-weight: 800;
+  color: #0b5c97;
+  margin-bottom: 12px;
+}
+.invoice-data dl { grid-template-columns: 58px 1fr; }
+.detail-qr-actions { display: flex; justify-content: flex-end; gap: 7px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #cfe0eb; }
+.qr-ready { margin-top: 12px; color: #216b40; font-size: 13px; font-weight: 650; }
+.mail-card { position: relative; min-width: 0; max-width: 100%; background: white; border-radius: 12px; box-shadow: 0 1px 4px #0000000d; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mail-card > .mail { background: transparent; border-radius: 0; box-shadow: none; }
+.mail-card:active,.mail-card:active > .mail,.mail-card:active > .other-footer { background: #e4ebf1; }
+.mail-card button { cursor: pointer; }
+.invoice-purpose { color: #52616f; font-size: 13px; margin: 8px 0; overflow-wrap: anywhere; }
+.invoice-badges { align-items: center; }
+.invoice-badges time { color: #6d7884; font-size: 12px; }
+.qr-actions { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; z-index: 2; }
+.qr-button { background: #17324d; padding: 6px 9px; font-size: 12px; border-radius: 7px; }
+.qr-button.is-used { background: #25834e; }
+.partner-payment-tag { position: absolute; left: 10px; bottom: 10px; z-index: 2; max-width: calc(100% - 174px); padding: 5px 7px; overflow: hidden; border: 1px solid #c9d6df; border-radius: 7px; background: #eef4f7; color: #36546b; font-size: 10px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.mail-card:has(.qr-actions) .mail { padding-bottom: 52px; }
+.paid-time { margin-top: 8px; color: #216b40; font-size: 13px; text-align: right; }
+.status-form.autosave { grid-template-columns: 1fr 1fr; }
+.qr-modal { border: 0; border-radius: 18px; padding: 20px; width: min(94vw, 570px); text-align: center; box-shadow: 0 20px 70px #0006; }
+.qr-modal::backdrop { background: #102131b8; backdrop-filter: blur(3px); }
+.qr-modal h2 { margin: 4px 34px 12px; font-size: 18px; }
+.qr-modal img { width: min(100%, 510px); height: auto; image-rendering: pixelated; }
+.qr-modal p, .qr-loader { color: #657382; }
+.partner-payments-modal { width: min(92vw, 520px); max-height: 82dvh; padding: 18px 12px 12px; overflow-y: auto; border: 0; border-radius: 16px; box-shadow: 0 20px 70px #0006; }
+.partner-payments-modal::backdrop { background: #102131b8; backdrop-filter: blur(3px); }
+.partner-payments-modal h2 { margin: 3px 42px 14px 4px; color: #17324d; font-size: 17px; overflow-wrap: anywhere; }
+.partner-payment-item { position: relative; margin-top: 8px; padding: 11px; border-radius: 10px; background: #f1f5f7; }
+.partner-payment-item > div { display: flex; align-items: center; gap: 7px; padding-right: 74px; color: #667684; font-size: 11px; }
+.partner-payment-item > div span { padding: 2px 6px; border-radius: 99px; background: #dfe9ef; color: #36546b; font-weight: 700; }
+.partner-payment-item > strong { position: absolute; top: 10px; right: 11px; color: #17324d; }
+.partner-payment-item dl { grid-template-columns: 103px minmax(0,1fr); margin: 10px 0 0; font-size: 12px; }
+.modal-close { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; padding: 0; border-radius: 99px; background: #e8edf1; color: #23394d; font-size: 25px; line-height: 1; }
+.attachment-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 28px; }
+.attachment-heading h2 { margin: 0; }
+.attachment-mode { display: flex; align-items: center; gap: 12px; border: 0; padding: 0; font-size: 13px; color: #52616f; transform: translateY(-3px); }
+.attachment-mode label { display: inline-flex; align-items: center; gap: 3px; cursor: pointer; }
+.attachment-mode label span { transform: translateY(1px); }
+.attachment-mode input { accent-color: #1872b8; }
+.attachment-modal { border: 0; border-radius: 16px; padding: 24px; width: min(92vw, 430px); text-align: center; box-shadow: 0 20px 70px #0006; }
+.attachment-modal::backdrop { background: #102131b8; backdrop-filter: blur(3px); }
+.attachment-modal h2 { margin: 6px 30px 8px; }
+.download-attachment { display: inline-block; margin-top: 10px; padding: 10px 14px; border-radius: 8px; background: #1872b8; color: white; text-decoration: none; font-weight: 650; }
+.attachment-viewer { inset: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #eef2f5; }
+.attachment-viewer::backdrop { background: #102131; }
+.attachment-viewer-toolbar { height: calc(54px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 10px 0; display: grid; grid-template-columns: 42px minmax(0,1fr) auto; align-items: center; gap: 8px; background: #17324d; color: white; }
+.attachment-viewer-toolbar strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-size: 14px; }
+.attachment-viewer-toolbar button { width: 38px; height: 38px; padding: 0; border-radius: 99px; background: #ffffff20; font-size: 25px; line-height: 1; }
+.attachment-viewer-toolbar a { padding: 8px 9px; color: white; text-decoration: none; font-size: 13px; font-weight: 700; }
+.attachment-viewer iframe { display: block; width: 100%; height: calc(100dvh - 54px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); min-height: 0; border: 0; border-radius: 0; background: white; }
+.email-content { margin: 22px -12px -12px; }
+.email-content h2 { margin: 0; padding: 0 12px 8px; border-bottom: 3px solid #17324d; }
+.email-content .email-frame { display: block; width: calc(100% - 4px); margin: 0 2px; min-height: 80px; height: 80px; border: 0; border-radius: 0; overflow: hidden; background: white; }
+.mail,.mail-top { min-width: 0; overflow: hidden; }
+.mail-card,.list { min-width: 0; max-width: 100%; }
+.mail-top { display: grid; grid-template-columns: minmax(0,1fr) auto; width: 100%; }
+.mail-top strong { display: block; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mail-top time { flex: 0 0 auto; }
+.tabs span.hidden { display: none; }
+.other-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 12px 10px; margin-top: -5px; position: relative; z-index: 2; background: white; }
+.other-footer > div { display: flex; align-items: center; gap: 7px; }
+.other-footer time { color: #6d7884; font-size: 12px; }
+.read-button { padding: 5px 8px; border-radius: 7px; background: #a34b3f; font-size: 12px; }
+.read-button.is-read { background: #25834e; }
+.badge.archived { background: #e1e4e7; color: #58636d; }
+.attachments { margin-top: 2px; }
+.attachments a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.detail { padding: 12px; }
+.detail > dl { margin-bottom: 26px; }
+.detail > .status-form { margin-top: 0; margin-bottom: 26px; }
+.status-form.saving { opacity: .68; }
+.status-form.saved { box-shadow: 0 0 0 2px #70bb8d inset; }
+.status-form.save-error { box-shadow: 0 0 0 2px #d46a5c inset; }
+.email-content pre { margin: 0; padding: 14px 12px; overflow-x: hidden; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .tabs { overflow-x: auto; white-space: nowrap; }
+  .tabs a { padding: 8px 10px; }
+  .qr-modal { padding: 14px; }
+  .qr-button { padding: 5px 7px; }
+  .partner-payment-tag { max-width: calc(100% - 164px); padding: 5px 6px; }
+}

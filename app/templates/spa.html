@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#17324d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="eRačuni">
+  <title>Moji eRačuni</title>
+  <link rel="manifest" href="/manifest.webmanifest?v={{ asset_version }}">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/app.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/invoices.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/spa.css?v={{ asset_version }}">
+  <script src="/static/spa.js?v={{ asset_version }}" defer></script>
+</head>
+<body class="spa-body">
+  <header class="app-header">
+    <button class="brand brand-button" type="button" data-home>Moji eRačuni</button>
+    <div class="header-actions">
+      <button type="button" class="header-settings" data-open-settings aria-label="Nastavitve" title="Nastavitve">⚙</button>
+      <button type="button" class="header-log" data-open-log>Log</button>
+      <button type="button" class="header-sync" data-global-sync>Osveži</button>
+    </div>
+  </header>
+  <main id="app" aria-live="polite"><div class="spa-loading">Nalagam …</div></main>
+
+  <dialog id="qr-modal" class="qr-modal">
+    <button class="modal-close" type="button" aria-label="Zapri">×</button>
+    <h2 id="qr-title">UPN QR</h2>
+    <div class="qr-loader">Pripravljam QR kodo …</div>
+    <img id="qr-image" alt="UPN QR koda za plačilo">
+    <p>Poskeniraj s svojo mobilno banko.</p>
+  </dialog>
+  <dialog id="partner-payments-modal" class="partner-payments-modal">
+    <button class="modal-close" type="button" aria-label="Zapri">×</button>
+    <h2 data-partner-payments-title>Zadnja plačila</h2>
+    <div data-partner-payments-list><div class="spa-loading">Nalagam …</div></div>
+  </dialog>
+  <dialog id="attachment-modal" class="attachment-modal">
+    <button class="modal-close" type="button" aria-label="Zapri">×</button>
+    <h2>Priloge ni mogoče prikazati</h2>
+    <p>Datoteko tega tipa lahko samo prenesete.</p>
+    <a class="download-attachment" href="#">Prenesi datoteko</a>
+  </dialog>
+  <dialog id="attachment-viewer" class="attachment-viewer">
+    <div class="attachment-viewer-toolbar">
+      <button type="button" data-viewer-close aria-label="Zapri prilogo">×</button>
+      <strong>Priloga</strong>
+      <a href="#" data-viewer-download>Prenesi</a>
+    </div>
+    <iframe title="Predogled priloge"></iframe>
+  </dialog>
+  <dialog id="log-modal" class="log-modal">
+    <button class="modal-close" type="button" aria-label="Zapri dnevnik">×</button>
+    <h2>Dnevnik aplikacije</h2>
+    <div class="log-list" data-log-list></div>
+    <button type="button" class="load-more-logs" data-load-more-logs>Naloži več</button>
+  </dialog>
+  <dialog id="settings-modal" class="settings-modal">
+    <button class="modal-close" type="button" aria-label="Zapri nastavitve">×</button>
+    <h2>Nastavitve</h2>
+    <form data-settings-form>
+      <label class="settings-interval">Gmail osveževanje
+        <span><input type="number" name="sync_interval_minutes" min="1" max="1440" inputmode="numeric" required> minut</span>
+      </label>
+      <fieldset>
+        <legend>PWA obvestila</legend>
+        <label><input type="checkbox" name="notify_other"> <span>Ostalo</span></label>
+        <label><input type="checkbox" name="notify_invoice"> <span>Račun</span></label>
+        <label><input type="checkbox" name="notify_payment_unmatched"> <span>Plačila – nepovezana</span></label>
+        <label><input type="checkbox" name="notify_payment_matched"> <span>Plačila – povezana</span></label>
+      </fieldset>
+      <section class="push-device">
+        <strong>Ta naprava</strong>
+        <small data-push-status>Preverjam podporo …</small>
+        <div>
+          <button type="button" data-toggle-push>Vključi obvestila</button>
+          <button type="button" class="secondary" data-test-push hidden>Pošlji test</button>
+        </div>
+      </section>
+      <button type="submit" class="settings-save">Shrani nastavitve</button>
+    </form>
+  </dialog>
+</body>
+</html>

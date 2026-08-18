@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Moji eRačuni{% endblock %}</title>
+  <link rel="stylesheet" href="/static/app.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/invoices.css?v={{ asset_version }}">
+  <script src="/static/app.js?v={{ asset_version }}" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="/">Moji eRačuni</a></header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="tabs">
+  <a class="{{ 'active' if view == 'other' }}" href="/?view=other">Ostalo <span data-unread-count class="{{ 'hidden' if not unread_other_count }}">{{ unread_other_count }}</span></a>
+  <a class="{{ 'active' if view == 'invoices' }}" href="/?view=invoices">Računi</a>
+  <a class="{{ 'active' if view == 'unpaid' }}" href="/?view=unpaid">Neplačani <span>{{ unpaid_count }}</span></a>
+</nav>
+<section class="sync {{ 'error' if sync.ok is sameas false }}">
+  <small>{{ sync.message }}</small>
+  <form method="post" action="/sync"><button>Osveži zdaj</button></form>
+</section>
+<section class="list">
+{% for item in emails %}
+  <div class="mail-card" data-card-link>
+  <a class="mail" href="/emails/{{ item.id }}">
+    {% if view == 'other' %}
+    <div class="mail-top"><strong>{{ item.subject }}</strong></div>
+    <div class="sender">{{ item.sender }}</div>
+    {% endif %}
+    {% if item.category == 'invoice' and item.invoice_partner %}
+      <div class="invoice-summary"><strong>{{ item.invoice_partner }}</strong><span>{{ '%.2f'|format(item.invoice_amount|float) }} €</span></div>
+      <div class="invoice-meta">Rok plačila: {{ item.invoice_due_date or 'ni podatka' }}</div>
+      {% if view != 'other' %}<div class="invoice-purpose">{{ item.invoice_purpose }}<br><small>{{ item.invoice_reference }}</small></div>{% endif %}
+    {% endif %}
+    <div class="badges">
+      {% if view != 'other' %}<span class="badge {{ item.category }}">{{ 'Račun' if item.category == 'invoice' else 'Ostalo' }}</span>{% endif %}
+      {% if item.category == 'invoice' %}<span class="badge {{ 'archived' if item.archived else item.payment_status }}">{{ 'Arhivirano' if item.archived else ('Plačano · ' ~ (item.paid_at|local_datetime) if item.payment_status == 'paid' else 'Neplačano') }}</span>{% endif %}
+    </div>
+  </a>
+  {% if view == 'other' %}
+  <div class="other-footer">
+    <div><span class="badge other">Ostalo</span><time>{{ item.received_at[:10] }}</time></div>
+    <button type="button" class="read-button {{ 'is-read' if item.is_read }}" data-read-toggle="/emails/{{ item.id }}/read-toggle">{{ 'Prebrano' if item.is_read else 'Neprebrano' }}</button>
+  </div>
+  {% endif %}
+  {% if view == 'unpaid' %}
+  <div class="qr-actions">
+    <button class="qr-button {{ 'is-used' if item.qr_viewed_at }}" type="button"
+      data-qr-view data-action-url="/emails/{{ item.id }}/qr-action/view"
+      data-qr-url="/emails/{{ item.id }}/qr.png"
+      data-qr-title="{{ item.invoice_partner }} · {{ '%.2f'|format(item.invoice_amount|float) }} €"
+      aria-label="Prikaži QR kodo za {{ item.invoice_partner }}">▦ <span>QR koda</span></button>
+    <button class="qr-button {{ 'is-used' if item.qr_downloaded_at }}" type="button"
+      data-qr-download data-action-url="/emails/{{ item.id }}/qr-action/download"
+      data-download-url="/emails/{{ item.id }}/qr-download.png"
+      aria-label="Prenesi QR kodo za {{ item.invoice_partner }}">↓ <span>QR koda</span></button>
+  </div>
+  {% endif %}
+  </div>
+{% else %}<div class="empty">Ni še prenesenih sporočil.</div>{% endfor %}
+</section>
+<dialog id="qr-modal" class="qr-modal">
+  <button class="modal-close" type="button" aria-label="Zapri">×</button>
+  <h2 id="qr-title">UPN QR</h2>
+  <div class="qr-loader">Pripravljam QR kodo …</div>
+  <img id="qr-image" alt="UPN QR koda za plačilo">
+  <p>Poskeniraj s svojo mobilno banko.</p>
+</dialog>
+{% endblock %}

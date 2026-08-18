@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ email.subject }} · Moji eRačuni{% endblock %}
+{% block content %}
+<article class="detail">
+  <h1>{{ email.subject }}</h1>
+  <dl><dt>Od</dt><dd>{{ email.original_sender or 'Pošiljatelja ni mogoče razbrati.' }}</dd><dt>Datum</dt><dd>{{ email.received_at[:16].replace('T', ' ') }}</dd></dl>
+  <form class="status-form autosave" method="post" action="/emails/{{ email.id }}/update" data-autosave>
+    <label>Vrsta<select name="category"><option value="other" {{ 'selected' if email.category == 'other' }}>Ostalo</option><option value="invoice" {{ 'selected' if email.category == 'invoice' }}>Račun</option></select></label>
+    <label>Plačilo<select name="payment_status"><option value="unpaid" {{ 'selected' if email.payment_status == 'unpaid' and not email.archived }}>Neplačano</option><option value="paid" {{ 'selected' if email.payment_status == 'paid' and not email.archived }}>Plačano</option><option value="archived" {{ 'selected' if email.archived }}>Arhiv</option></select></label>
+  </form>
+  <div class="paid-time" {{ 'hidden' if email.archived or email.payment_status != 'paid' or not email.paid_at }}>Plačano {{ email.paid_at|local_datetime }}</div>
+  {% if email.category == 'invoice' and email.invoice_partner %}
+  <section class="invoice-data">
+    <h2>Podatki računa</h2>
+    <div class="amount">{{ '%.2f'|format(email.invoice_amount|float) }} €</div>
+    <dl>
+      <dt>Partner</dt><dd>{{ email.invoice_partner }}</dd>
+      <dt>Naslov</dt><dd>{{ email.invoice_partner_street or '' }}{% if email.invoice_partner_city %}, {{ email.invoice_partner_city }}{% endif %}</dd>
+      <dt>Rok</dt><dd>{{ email.invoice_due_date or '–' }}</dd>
+      <dt>Namen</dt><dd>{{ email.invoice_purpose or '–' }}</dd>
+      <dt>Sklic</dt><dd>{{ email.invoice_reference or '–' }}</dd>
+      <dt>IBAN</dt><dd>{{ email.invoice_iban or '–' }}</dd>
+      <dt>Vir</dt><dd>{{ email.invoice_source }}</dd>
+    </dl>
+    {% if email.upn_qr_payload %}<div class="qr-ready">✓ UPN QR je prepoznan in shranjen</div>{% endif %}
+  </section>
+  {% endif %}
+  {% if attachments %}
+  <div class="attachment-heading">
+    <h2>Priloge</h2>
+    <fieldset class="attachment-mode" aria-label="Način odpiranja prilog">
+      <label><input type="radio" name="attachment-mode" value="view" checked><span>Odpri</span></label>
+      <label><input type="radio" name="attachment-mode" value="download"><span>Prenesi</span></label>
+    </fieldset>
+  </div>
+  <div class="attachments">
+    {% for a in attachments %}<a href="/attachments/{{ a.id }}?mode=view"
+      data-attachment data-viewable="{{ 'true' if a.id in viewable_ids else 'false' }}"
+      data-view-url="/attachments/{{ a.id }}?mode=view"
+      data-download-url="/attachments/{{ a.id }}?mode=download"
+      target="_blank" rel="noopener">📎 {{ a.original_name }} <small>({{ (a.size / 1024)|round|int }} KB)</small></a>{% endfor %}
+  </div>
+  {% endif %}
+  <section class="email-content">
+    <h2>Vsebina</h2>
+    {% if email.html_body %}<iframe class="email-frame" sandbox="allow-same-origin" scrolling="no" src="/emails/{{ email.id }}/html" title="Vsebina e-pošte"></iframe>{% else %}<pre>{{ email.text_body or 'Sporočilo nima prikazljive vsebine.' }}</pre>{% endif %}
+  </section>
+</article>
+<dialog id="attachment-modal" class="attachment-modal">
+  <button class="modal-close" type="button" aria-label="Zapri">×</button>
+  <h2>Priloge ni mogoče prikazati</h2>
+  <p>Datoteko tega tipa lahko samo prenesete.</p>
+  <a class="download-attachment" href="#">Prenesi datoteko</a>
+</dialog>
+{% endblock %}
