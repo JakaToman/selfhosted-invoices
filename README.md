@@ -9,10 +9,22 @@ The application is designed for a trusted private network and runs comfortably o
 
 ## Screenshots
 
+### Application
+
 <p align="center">
-  <img src="docs/screenshots/invoice-list.jpg" alt="Mobile invoice list" width="310">
+  <img src="docs/screenshots/invoice-list.jpg" alt="Mobile invoice list" width="260">
   &nbsp;
-  <img src="docs/screenshots/stats.jpg" alt="Mobile payment statistics" width="310">
+  <img src="docs/screenshots/invoice-detail.jpg" alt="Mobile invoice detail and recent transactions" width="260">
+  &nbsp;
+  <img src="docs/screenshots/stats.jpg" alt="Mobile payment statistics" width="260">
+</p>
+
+### Notification and payment matching flow
+
+<p align="center">
+  <img src="docs/screenshots/new-invoice-notification.jpg" alt="New invoice push notification" width="310">
+  &nbsp;
+  <img src="docs/screenshots/matched-payment-notification.jpg" alt="N26 payment matched to an invoice" width="310">
 </p>
 
 The current user interface is in Slovenian.
